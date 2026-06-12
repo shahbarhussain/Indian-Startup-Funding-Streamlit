@@ -94,13 +94,13 @@ def investor_details(inv):
 
     # Stage based inv and city based inv
     with col1:
-        rounds_inv = df[df['investor'].str.contains('inv')].groupby('rounds')['amount'].sum()
+        rounds_inv = df[df['investor'].str.contains(inv)].groupby('rounds')['amount'].sum()
         st.subheader('Stage Investments:')
         fig3, ax3 = plt.subplots()
         ax3.pie(rounds_inv,labels=rounds_inv.index, autopct="%0.1f%%")
         st.pyplot(fig3)
     with col2:
-        city_inv = df[df['investor'].str.contains('inv')].groupby('city')['amount'].sum()
+        city_inv = df[df['investor'].str.contains(inv)].groupby('city')['amount'].sum()
         st.subheader('City Investments:')
         fig4, ax4 = plt.subplots()
         ax4.pie(city_inv,labels=city_inv.index, autopct="%0.1f%%")
@@ -108,7 +108,7 @@ def investor_details(inv):
 
     # Year on Year inv
     with col1:
-        year_inv = df[df['investor'].str.contains('inv')].groupby('year')['amount'].sum()
+        year_inv = df[df['investor'].str.contains(inv)].groupby('year')['amount'].sum()
         st.subheader('YoY Investments:')
         fig5, ax5 = plt.subplots()
         ax5.plot(year_inv.index,year_inv.values)
